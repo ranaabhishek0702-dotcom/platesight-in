@@ -1,0 +1,9 @@
+# Optional: lets Render deploy this folder as a free Docker web service.
+services:
+  - type: web
+    name: platesight-in
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true

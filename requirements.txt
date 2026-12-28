@@ -1,0 +1,6 @@
+# Runtime only: ONNX Runtime for both stages. No torch, no ultralytics.
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+onnxruntime==1.23.2
+rapidocr-onnxruntime==1.4.4
+gradio==6.34.0
