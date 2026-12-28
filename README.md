@@ -1,15 +1,3 @@
----
-title: PlateSight IN - Indian Number Plate Reader
-emoji: 🚗
-colorFrom: indigo
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
-license: agpl-3.0
-short_description: YOLOv8n + RapidOCR demo for Indian number plates
----
-
 # PlateSight IN - Indian number plate reader
 
 Upload a photo of a car, bike, auto, bus or truck. The app draws a box around every number
@@ -32,7 +20,7 @@ before correction.
 ## Honest notes
 
 - **Licence of the weights.** The detector is a YOLOv8 fine-tune, so it inherits Ultralytics'
-  AGPL-3.0 terms. That is why this Space is AGPL-3.0 even though the upstream project's code is
+  AGPL-3.0 terms. That is why this demo is AGPL-3.0 even though the upstream project's code is
   MIT. If you reuse the weights in a product, the AGPL obligations come with them.
 - **OCR is third party.** RapidOCR, Apache-2.0, with pretrained PP-OCR models. This project did
   not train the recogniser.
@@ -40,12 +28,12 @@ before correction.
   on any image you upload. Nothing is mocked or pre-computed.
 - **Repo-reported, not re-measured here.** Detection mAP@0.50 0.990 and OCR exact match 71.7%
   come from the upstream project's own held-out splits (169 test images, 254 labelled crops).
-  They depend on those splits, and this Space does not re-run the evaluation harness.
-- **Free CPU hardware.** The Space sleeps after 48 hours without traffic, so the first visit
-  after a quiet spell can take 30-60 seconds while it wakes up and loads the models. After that a
-  single image takes a few hundred milliseconds.
+  They depend on those splits, and this demo does not re-run the evaluation harness.
+- **Free hosting.** The demo runs on a free Render web service, which sleeps after 15 minutes
+  without traffic. The first visit after a quiet spell can take 30-60 seconds while it wakes and
+  loads the models; after that a single image takes a few hundred milliseconds.
 - **Still images only.** The upstream repo also has a video pipeline with per-track OCR caching.
-  It is not wired into this Space.
+  It is not wired into this demo.
 - **Accuracy.** Small, blurry, steeply angled or badly lit plates will miss or misread. Lowering
   the detector threshold finds more plates and more false boxes.
 
@@ -55,6 +43,11 @@ before correction.
 - `src/` - detector wrapper, RapidOCR reader, Indian plate validator, pipeline
 - `models/plate_detector_yolo.onnx` - detector weights
 - `examples/sample_car.jpg` - the sample photo loaded on first open
+
+## Deploy
+
+The repo carries a `Dockerfile` and a `render.yaml`, so a free Render web service deploys it
+with no configuration. The same image works on Hugging Face Spaces or any Docker host.
 
 ## Run locally
 
