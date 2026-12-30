@@ -1,3 +1,6 @@
+> **Archived. Superseded by [platesight-tracker](https://github.com/ranaabhishek0702-dotcom/platesight-tracker).**
+> Kept for history: this is the single-image demo that reads one uploaded photo. Development continues in platesight-tracker, which adds video, tracking and an event log.
+
 # PlateSight IN - Indian number plate reader
 
 Upload a photo of a car, bike, auto, bus or truck. The app draws a box around every number
